@@ -20,6 +20,7 @@ import { ColumnDef } from "@tanstack/react-table";
 import { DataTable } from "@/components/global/data-table";
 import { toast } from "sonner";
 import LoadingSkeleton from "../loading/loadingSkeleton";
+import { formatDate } from "@/lib/utils/class-reminder-functions";
 
 interface Inquire {
   _id: string;
@@ -87,9 +88,10 @@ export default function InquiriesPage() {
     {
       accessorKey: "createdAt",
       header: "Date",
+      
       cell: ({ row }) => {
         const date = new Date(row.original.createdAt);
-        return date.toLocaleDateString();
+        return formatDate(date.toDateString());
       },
     },
 

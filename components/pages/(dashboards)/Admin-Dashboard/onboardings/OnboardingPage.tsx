@@ -23,6 +23,7 @@ import { ColumnDef } from "@tanstack/react-table";
 import { DataTable } from "@/components/global/data-table";
 import EditOnboardingDialog from "../student/EditOnboardingDialog";
 import LoadingSkeleton from "../loading/loadingSkeleton";
+import { formatDate } from "@/lib/utils/class-reminder-functions";
 
 interface Inquire {
   _id: string;
@@ -117,7 +118,10 @@ export default function Onboardings({ trial }: OnboardingsProps) {
     {
       accessorKey: "extendedDueDate",
       header: "Link Disable Date",
-      cell: ({ row }) => new Date(row.original.extendedDueDate).toLocaleDateString(),
+       cell: ({ row }) => {
+        const date = new Date(row.original.extendedDueDate);
+        return formatDate(date.toDateString());
+      },
     },
     {
       accessorKey: "studentCount",

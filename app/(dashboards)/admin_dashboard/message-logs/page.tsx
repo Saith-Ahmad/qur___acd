@@ -17,8 +17,24 @@ import {
 import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
 import { Button } from "@/components/ui/button";
-import { CalendarIcon, X } from "lucide-react";
+import { BinaryIcon, CalendarIcon, Trash, Trash2, X } from "lucide-react";
 import { format } from "date-fns";
+
+const formatDate = (dateString: string) => {
+  // Convert to Date
+  const date = new Date(dateString);
+
+  // Format in the user's local timezone automatically
+  return date.toLocaleString(undefined, {
+    timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone, // user's system TZ
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true,
+  });
+};
 
 type CommunicationLog = {
   _id: string;
@@ -43,6 +59,27 @@ function CommunicationLogsContent() {
   const [logs, setLogs] = useState<CommunicationLog[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+
+const handleDelete = async (id: string) => {
+  try {
+    setDeletingId(id);
+    const res = await fetch(`/api/logs/communication-log/${id}`, {
+      method: "DELETE",
+    });
+
+    const data = await res.json();
+    if (!res.ok) throw new Error(data?.message || "Failed to delete log");
+
+    toast.success("Log deleted successfully");
+    // remove deleted log from state
+    setLogs((prev) => prev.filter((log) => log._id !== id));
+  } catch (err: any) {
+    toast.error(err.message || "Error deleting log");
+  } finally {
+    setDeletingId(null);
+  }
+};
 
   // Filters
   const [channel, setChannel] = useState<"email" | "whatsapp">("email");
@@ -109,21 +146,7 @@ function CommunicationLogsContent() {
   }, [channel, messageType, receiverType, selectedDate]);
 
   // Helpers
-const formatDate = (dateString: string) => {
-  // Convert to Date
-  const date = new Date(dateString);
 
-  // Format in the user's local timezone automatically
-  return date.toLocaleString(undefined, {
-    timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone, // user's system TZ
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: true,
-  });
-};
 
 
   const chipColor = (type: string) => {
@@ -203,6 +226,7 @@ const formatDate = (dateString: string) => {
         </span>
       ),
     },
+
     {
   accessorKey: "sentAt",
   header: "Sent At",
@@ -212,6 +236,25 @@ const formatDate = (dateString: string) => {
     </span>
   ),
 },
+    {
+  id: "actions",
+  header: "Actions",
+  cell: ({ row }) => (
+    <Button
+      variant="destructive"
+      size="sm"
+      className="flex items-center gap-1"
+      disabled={deletingId === row.original._id}
+      onClick={() => handleDelete(row.original._id)}
+    >
+      {deletingId === row.original._id ? (
+        <span className="animate-spin border-2 border-white/50 border-t-transparent rounded-full w-4 h-4" />
+      ) : (
+        <Trash2 className="w-4 h-4" />
+      )}
+    </Button>
+  ),
+}
   ];
 
   return (

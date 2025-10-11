@@ -22,6 +22,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import Link from "next/link";
 import LoadingSkeleton from "@/components/pages/(dashboards)/Admin-Dashboard/loading/loadingSkeleton";
+import { formatDate } from "@/lib/utils/class-reminder-functions";
 
 interface Student {
     _id: string;
@@ -151,7 +152,7 @@ function StudentsPageContent() {
             header: "Date of Birth",
             cell: ({ row }) =>
                 row.original.dateOfBirth
-                    ? new Date(row.original.dateOfBirth).toLocaleDateString()
+                    ? formatDate(new Date(row.original.dateOfBirth).toLocaleDateString())
                     : "N/A",
         },
 

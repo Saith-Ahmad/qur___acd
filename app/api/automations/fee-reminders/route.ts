@@ -155,7 +155,7 @@ export async function POST() {
     if (studentCount > 0) {
       try {
         await sendFeeReminderEmail(inquire);
-        await sendFeeReminderWhatsApp(inquire); // 👈 added here
+        await sendFeeReminderWhatsApp(inquire); 
 
         sentCount++;
 
@@ -179,9 +179,6 @@ export async function POST() {
     { status: 200 }
   );
 }
-
-
-
 
 
 

@@ -1,5 +1,5 @@
 import { NavSection } from "@/app/(dashboards)/admin_dashboard/componnets/Sidebar";
-import { BanknoteArrowUp, Bell, BookOpen, DollarSign,  Landmark, Laptop, LayoutDashboard, Library, LibraryBig, MailCheck, MailOpen, Phone, Settings, User, UserLock, UserRoundCheck, Users, UsersRound } from "lucide-react";
+import { BanknoteArrowUp, Bell, BookOpen, CalendarSync, DollarSign,  Landmark, Laptop, LayoutDashboard, Library, LibraryBig, MailCheck, MailOpen, Phone, Settings, User, UserLock, UserRoundCheck, Users, UsersRound } from "lucide-react";
 
 
 export const fallbackCourses = [
@@ -183,6 +183,7 @@ export const NAV_DATA_ADMIN: NavSection[] = [
        { title: "Fee Status", url: "/admin_dashboard/fee-status", icon: BanknoteArrowUp },
        { title: "Wise ", url: "/admin_dashboard/wise-requests", icon: Landmark },
        { title: "Logs", url: "/admin_dashboard/message-logs", icon: Bell },
+       { title: "Schedule Logs", url: "/admin_dashboard/future-logs", icon: CalendarSync },
        {
         title: "Library",
         icon: LibraryBig,
