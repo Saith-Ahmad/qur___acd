@@ -3,7 +3,12 @@ import Admin from "@/models/admin.model";
 import { NextResponse } from "next/server";
 
 // ✅ GET all admins
-export async function GET() {
+export async function GET(request: Request) {
+  const authHeader = request.headers.get("x-internal-key");
+    if (authHeader !== process.env.NEXT_PUBLIC_INTERNAL_API_KEY) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
   try {
     await connectToDB();
     const admins = await Admin.find({});
